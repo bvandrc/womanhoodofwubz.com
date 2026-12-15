@@ -96,10 +96,9 @@ describe('getProducts', () => {
 
   it('leaves out a malformed product and keeps the rest', async () => {
     const VALID = buildProduct({ _id: 'valid' })
-    // `productImage` throws on each of these images while the page renders.
     const MALFORMED = [
-      { ...VALID, _id: 'no-image', image: null },
-      { ...VALID, _id: 'no-asset', image: { _type: 'image' } },
+      { ...VALID, _id: 'no-image', image: null }, // `productImage` throws on a missing image
+      { ...VALID, _id: 'no-asset', image: { _type: 'image' } }, // and on an image with no asset
     ]
 
     for (const product of MALFORMED) {
